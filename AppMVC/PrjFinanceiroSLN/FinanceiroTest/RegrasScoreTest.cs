@@ -24,5 +24,44 @@ namespace FinanceiroTest
             // Assert
             Assert.Equal(-30, resultado);
         }
+        [Fact]
+        public void RegraDensidadeSuldesteRetorna()
+        {
+            var regra = new RegraDensidadeSuldeste();
+            var cliente = new Cliente { Nome = "hudson", EstadoUF = "SP" };
+
+            int resultado = regra.CalcularPontuacao(cliente,null);
+
+            Assert.Equal(50, resultado);
+        }
+        [Fact]
+        public void RegraDensidadeSuldeste_SemEstadoRetornaA0()
+        {
+            var regra = new RegraDensidadeSuldeste();
+            var cliente = new Cliente { Nome = "hudson" };
+
+            int resultado = regra.CalcularPontuacao(cliente, null);
+
+            Assert.Equal(0, resultado);
+        }
+        [Fact]
+        public void RegraDensidadeSuldesteEstadoDiferenteRetornaA0()
+        {
+            var regra = new RegraDensidadeSuldeste();
+            var cliente = new Cliente { Nome = "hudson" ,EstadoUF = "SE" };
+
+            int resultado = regra.CalcularPontuacao(cliente, null);
+
+            Assert.Equal(0, resultado);
+        }
+        [Fact]
+        public void RegraDensidadeSuldeste_semClienteRetornaA0()
+        {
+            var regra = new RegraDensidadeSuldeste();
+
+            int resultado = regra.CalcularPontuacao(null, null);
+
+            Assert.Equal(0, resultado);
+        }
     }
 }
